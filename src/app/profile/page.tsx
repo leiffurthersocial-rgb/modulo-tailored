@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Profile" };
 
 const LABEL: Partial<Record<MeasureKey, string>> = {
   height: "Height", weight: "Weight", neck: "Neck", shoulderWidth: "Shoulder width", chest: "Chest", waist: "Waist",
-  hips: "Hips", armLength: "Arm length", inseam: "Inseam", thigh: "Thigh", calf: "Calf",
+  hips: "Hips", armLength: "Arm length", upperArm: "Upper arm", inseam: "Inseam", thigh: "Thigh", calf: "Calf",
 };
 const PREF = { tops: "Tops", outerwear: "Jackets and coats", trousers: "Trousers and shorts", dresses: "Dresses and skirts" } as const;
 

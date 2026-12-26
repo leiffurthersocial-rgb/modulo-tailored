@@ -1,0 +1,83 @@
+{
+  "slug": "example-zip-jacket",
+  "name": "Zip jacket",
+  "brand": "Example",
+  "category": "jacket",
+  "url": null,
+  "price": null,
+  "added": "2026-12-26",
+  "isDemo": true,
+  "color": {
+    "name": "Navy",
+    "hex": "#28324a"
+  },
+  "fabric": {
+    "kind": "nylon",
+    "composition": "100% nylon",
+    "stretchPct": 0
+  },
+  "fit": {
+    "intended": "regular",
+    "description": ""
+  },
+  "sizeChart": {
+    "source": "Invented example values, not a real product",
+    "sourceUrl": null,
+    "sizes": [
+      {
+        "label": "S",
+        "garment": {
+          "chest": 108.0,
+          "hem": 102.0,
+          "shoulder": 45.5,
+          "length": 66.5,
+          "sleeve": 63.0,
+          "upperArm": 41.0,
+          "cuff": 25.0
+        }
+      },
+      {
+        "label": "M",
+        "garment": {
+          "chest": 114.0,
+          "hem": 108.0,
+          "shoulder": 47.0,
+          "length": 68.0,
+          "sleeve": 64.0,
+          "upperArm": 43.0,
+          "cuff": 26.0
+        }
+      },
+      {
+        "label": "L",
+        "garment": {
+          "chest": 120.0,
+          "hem": 114.0,
+          "shoulder": 48.5,
+          "length": 69.5,
+          "sleeve": 65.0,
+          "upperArm": 45.0,
+          "cuff": 27.0
+        }
+      },
+      {
+        "label": "XL",
+        "garment": {
+          "chest": 126.0,
+          "hem": 120.0,
+          "shoulder": 50.0,
+          "length": 71.0,
+          "sleeve": 66.0,
+          "upperArm": 47.0,
+          "cuff": 28.0
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "sizeChart",
+      "reason": "Example garment for trying out the site, all numbers are invented"
+    }
+  ]
+}

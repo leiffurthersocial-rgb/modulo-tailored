@@ -23,10 +23,23 @@ export interface AccuracyRow {
 const SIGMA: Partial<Record<MeasureKey, number>> = { weight: 2.5, wrist: 0.6, backLength: 0.8, rise: 0.8, knee: 0.6 };
 const CONTROL_LIMIT = 1.6;
 
+/** Typical proportions, used as a gentle pull for anything the profile does not say. [value, looseness in cm] */
+const typical = (t: BodyTargets): Partial<Record<MeasureKey, [number, number]>> => ({
+  ...(t.chest && { upperArm: [t.chest * 0.31, 0.8], neck: [t.chest * 0.385, 1.2] }),
+  ...(t.hips && { thigh: [t.hips * 0.575, 1.2] }),
+  wrist: [t.height * 0.093, 0.6],
+  shoulderWidth: [t.height * 0.23, 1.5],
+  armLength: [t.height * 0.335, 1.5],
+  inseam: [t.height * 0.455, 1.5],
+  knee: [(t.thigh ?? (t.hips ?? 97) * 0.575) * 0.67, 1],
+  calf: [(t.thigh ?? (t.hips ?? 97) * 0.575) * 0.66, 1.2],
+});
+
 /** Finds the morph weights whose tape measurements match the profile (damped Gauss-Newton). */
 export function fitBody(model: BaseModel, targets: BodyTargets, gender: number, start?: ShapeParams, iterations = 9): FittedBody {
   const rig = buildRig(model);
   const keys = (Object.keys(targets) as MeasureKey[]).filter((k) => k !== "height" && targets[k] != null);
+  const soft = (Object.entries(typical(targets)) as [MeasureKey, [number, number]][]).filter(([k]) => targets[k] == null);
   const nC = MEASURE_CONTROLS.length;
   const n = nC + 2;
   const x = new Float64Array(n);
@@ -60,6 +73,7 @@ export function fitBody(model: BaseModel, targets: BodyTargets, gender: number, 
       const d = (values[k] - targets[k]!) / (SIGMA[k] ?? 0.25);
       return Number.isFinite(d) ? d : 50;
     });
+    for (const [k, [v0, loose]] of soft) r.push(Number.isFinite(values[k]) ? (values[k] - v0) / loose : 20);
     // Prior: stay close to an average, plausible body where the profile leaves freedom.
     r.push((v[0] - 0.5) * 1.5, (v[1] - 0.5) * 1.0);
     for (let i = 0; i < nC; i++) r.push(v[i + 2] * 0.35);

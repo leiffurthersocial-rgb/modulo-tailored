@@ -1,0 +1,75 @@
+{
+  "slug": "example-t-shirt",
+  "name": "T-shirt",
+  "brand": "Example",
+  "category": "tshirt",
+  "url": null,
+  "price": null,
+  "added": "2026-12-26",
+  "isDemo": true,
+  "color": {
+    "name": "Chalk",
+    "hex": "#e9e8e3"
+  },
+  "fabric": {
+    "kind": "jersey",
+    "composition": "100% cotton",
+    "stretchPct": 15
+  },
+  "fit": {
+    "intended": "regular",
+    "description": ""
+  },
+  "sizeChart": {
+    "source": "Invented example values, not a real product",
+    "sourceUrl": null,
+    "sizes": [
+      {
+        "label": "S",
+        "garment": {
+          "chest": 98.0,
+          "shoulder": 43.5,
+          "length": 69.0,
+          "sleeve": 20.5,
+          "upperArm": 35.0
+        }
+      },
+      {
+        "label": "M",
+        "garment": {
+          "chest": 104.0,
+          "shoulder": 45.0,
+          "length": 71.0,
+          "sleeve": 21.0,
+          "upperArm": 37.0
+        }
+      },
+      {
+        "label": "L",
+        "garment": {
+          "chest": 110.0,
+          "shoulder": 46.5,
+          "length": 73.0,
+          "sleeve": 21.5,
+          "upperArm": 39.0
+        }
+      },
+      {
+        "label": "XL",
+        "garment": {
+          "chest": 116.0,
+          "shoulder": 48.0,
+          "length": 75.0,
+          "sleeve": 22.0,
+          "upperArm": 41.0
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "sizeChart",
+      "reason": "Example garment for trying out the site, all numbers are invented"
+    }
+  ]
+}

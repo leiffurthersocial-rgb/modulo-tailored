@@ -1,0 +1,86 @@
+{
+  "slug": "example-hoodie",
+  "name": "Hoodie",
+  "brand": "Example",
+  "category": "hoodie",
+  "url": null,
+  "price": null,
+  "added": "2026-12-26",
+  "isDemo": true,
+  "color": {
+    "name": "Moss",
+    "hex": "#56604a"
+  },
+  "fabric": {
+    "kind": "fleece",
+    "composition": "80% cotton, 20% polyester",
+    "stretchPct": 10
+  },
+  "fit": {
+    "intended": "relaxed",
+    "description": ""
+  },
+  "sizeChart": {
+    "source": "Invented example values, not a real product",
+    "sourceUrl": null,
+    "sizes": [
+      {
+        "label": "S",
+        "garment": {
+          "chest": 112.0,
+          "hem": 94.0,
+          "shoulder": 50.0,
+          "length": 67.0,
+          "sleeve": 61.0,
+          "upperArm": 42.0,
+          "cuff": 19.0
+        }
+      },
+      {
+        "label": "M",
+        "garment": {
+          "chest": 118.0,
+          "hem": 100.0,
+          "shoulder": 52.0,
+          "length": 69.0,
+          "sleeve": 62.0,
+          "upperArm": 44.0,
+          "cuff": 20.0
+        }
+      },
+      {
+        "label": "L",
+        "garment": {
+          "chest": 124.0,
+          "hem": 106.0,
+          "shoulder": 54.0,
+          "length": 71.0,
+          "sleeve": 63.0,
+          "upperArm": 46.0,
+          "cuff": 21.0
+        }
+      },
+      {
+        "label": "XL",
+        "garment": {
+          "chest": 130.0,
+          "hem": 112.0,
+          "shoulder": 56.0,
+          "length": 73.0,
+          "sleeve": 64.0,
+          "upperArm": 48.0,
+          "cuff": 22.0
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "sizeChart",
+      "reason": "Example garment for trying out the site, all numbers are invented"
+    }
+  ],
+  "details": {
+    "pockets": "kangaroo"
+  }
+}

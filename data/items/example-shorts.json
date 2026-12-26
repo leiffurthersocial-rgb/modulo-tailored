@@ -1,0 +1,79 @@
+{
+  "slug": "example-shorts",
+  "name": "Chino shorts",
+  "brand": "Example",
+  "category": "shorts",
+  "url": null,
+  "price": null,
+  "added": "2026-12-26",
+  "isDemo": true,
+  "color": {
+    "name": "Sand",
+    "hex": "#c3ae8a"
+  },
+  "fabric": {
+    "kind": "twill",
+    "composition": "98% cotton, 2% elastane",
+    "stretchPct": 6
+  },
+  "fit": {
+    "intended": "regular",
+    "description": ""
+  },
+  "sizeChart": {
+    "source": "Invented example values, not a real product",
+    "sourceUrl": null,
+    "sizes": [
+      {
+        "label": "S",
+        "garment": {
+          "waist": 80.0,
+          "hips": 101.0,
+          "thigh": 61.5,
+          "legOpening": 57.0,
+          "rise": 26.5,
+          "inseam": 18.5
+        }
+      },
+      {
+        "label": "M",
+        "garment": {
+          "waist": 85.0,
+          "hips": 106.0,
+          "thigh": 64.0,
+          "legOpening": 59.0,
+          "rise": 27.0,
+          "inseam": 19.0
+        }
+      },
+      {
+        "label": "L",
+        "garment": {
+          "waist": 90.0,
+          "hips": 111.0,
+          "thigh": 66.5,
+          "legOpening": 61.0,
+          "rise": 27.5,
+          "inseam": 19.5
+        }
+      },
+      {
+        "label": "XL",
+        "garment": {
+          "waist": 95.0,
+          "hips": 116.0,
+          "thigh": 69.0,
+          "legOpening": 63.0,
+          "rise": 28.0,
+          "inseam": 20.0
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "sizeChart",
+      "reason": "Example garment for trying out the site, all numbers are invented"
+    }
+  ]
+}

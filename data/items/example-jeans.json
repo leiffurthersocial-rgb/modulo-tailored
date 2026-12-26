@@ -1,0 +1,95 @@
+{
+  "slug": "example-jeans",
+  "name": "Straight jeans",
+  "brand": "Example",
+  "category": "jeans",
+  "url": null,
+  "price": null,
+  "added": "2026-12-26",
+  "isDemo": true,
+  "color": {
+    "name": "Mid blue",
+    "hex": "#4a628c"
+  },
+  "fabric": {
+    "kind": "denim",
+    "composition": "99% cotton, 1% elastane",
+    "stretchPct": 8
+  },
+  "fit": {
+    "intended": "regular",
+    "description": ""
+  },
+  "sizeChart": {
+    "source": "Invented example values, not a real product",
+    "sourceUrl": null,
+    "sizes": [
+      {
+        "label": "29",
+        "garment": {
+          "waist": 80.0,
+          "hips": 98.0,
+          "thigh": 57.0,
+          "knee": 42.0,
+          "legOpening": 38.0,
+          "rise": 26.0,
+          "inseam": 81.0
+        }
+      },
+      {
+        "label": "30",
+        "garment": {
+          "waist": 82.5,
+          "hips": 100.5,
+          "thigh": 58.5,
+          "knee": 43.0,
+          "legOpening": 38.5,
+          "rise": 26.5,
+          "inseam": 81.0
+        }
+      },
+      {
+        "label": "31",
+        "garment": {
+          "waist": 85.0,
+          "hips": 103.0,
+          "thigh": 60.0,
+          "knee": 44.0,
+          "legOpening": 39.0,
+          "rise": 27.0,
+          "inseam": 81.0
+        }
+      },
+      {
+        "label": "32",
+        "garment": {
+          "waist": 87.5,
+          "hips": 105.5,
+          "thigh": 61.5,
+          "knee": 45.0,
+          "legOpening": 39.5,
+          "rise": 27.5,
+          "inseam": 81.0
+        }
+      },
+      {
+        "label": "33",
+        "garment": {
+          "waist": 90.0,
+          "hips": 108.0,
+          "thigh": 63.0,
+          "knee": 46.0,
+          "legOpening": 40.0,
+          "rise": 28.0,
+          "inseam": 81.0
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "sizeChart",
+      "reason": "Example garment for trying out the site, all numbers are invented"
+    }
+  ]
+}

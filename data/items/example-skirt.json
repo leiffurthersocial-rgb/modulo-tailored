@@ -1,0 +1,76 @@
+{
+  "slug": "example-skirt",
+  "name": "Midi skirt",
+  "brand": "Example",
+  "category": "skirt",
+  "url": null,
+  "price": null,
+  "added": "2026-12-26",
+  "isDemo": true,
+  "color": {
+    "name": "Check",
+    "hex": "#8d8f8c",
+    "secondary": "#3a3d40"
+  },
+  "fabric": {
+    "kind": "wool",
+    "composition": "70% wool, 30% polyamide",
+    "stretchPct": 2
+  },
+  "fit": {
+    "intended": "regular",
+    "description": ""
+  },
+  "sizeChart": {
+    "source": "Invented example values, not a real product",
+    "sourceUrl": null,
+    "sizes": [
+      {
+        "label": "S",
+        "garment": {
+          "waist": 76.0,
+          "hips": 100.0,
+          "hem": 142.0,
+          "length": 67.0
+        }
+      },
+      {
+        "label": "M",
+        "garment": {
+          "waist": 80.0,
+          "hips": 104.0,
+          "hem": 146.0,
+          "length": 68.0
+        }
+      },
+      {
+        "label": "L",
+        "garment": {
+          "waist": 84.0,
+          "hips": 108.0,
+          "hem": 150.0,
+          "length": 69.0
+        }
+      },
+      {
+        "label": "XL",
+        "garment": {
+          "waist": 88.0,
+          "hips": 112.0,
+          "hem": 154.0,
+          "length": 70.0
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "sizeChart",
+      "reason": "Example garment for trying out the site, all numbers are invented"
+    }
+  ],
+  "pattern": {
+    "kind": "check",
+    "scaleCm": 5
+  }
+}

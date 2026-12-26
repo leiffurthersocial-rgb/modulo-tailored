@@ -19,6 +19,7 @@ export const measurementsSchema = z.strictObject({
   waist: cm,
   hips: cm,
   armLength: cm.optional(),
+  upperArm: cm.optional(),
   inseam: cm.optional(),
   thigh: cm.optional(),
   calf: cm.optional(),

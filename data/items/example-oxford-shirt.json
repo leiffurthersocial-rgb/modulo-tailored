@@ -1,0 +1,99 @@
+{
+  "slug": "example-oxford-shirt",
+  "name": "Oxford shirt",
+  "brand": "Example",
+  "category": "shirt",
+  "url": null,
+  "price": null,
+  "added": "2026-12-26",
+  "isDemo": true,
+  "color": {
+    "name": "Sky stripe",
+    "hex": "#f3f5f7",
+    "secondary": "#7fa3cf"
+  },
+  "fabric": {
+    "kind": "oxford",
+    "composition": "100% cotton",
+    "stretchPct": 0
+  },
+  "fit": {
+    "intended": "regular",
+    "description": ""
+  },
+  "sizeChart": {
+    "source": "Invented example values, not a real product",
+    "sourceUrl": null,
+    "sizes": [
+      {
+        "label": "S",
+        "garment": {
+          "chest": 104.0,
+          "waist": 100.0,
+          "hem": 104.0,
+          "shoulder": 44.5,
+          "length": 74.5,
+          "sleeve": 63.0,
+          "upperArm": 36.0,
+          "cuff": 22.5,
+          "neck": 38.5
+        }
+      },
+      {
+        "label": "M",
+        "garment": {
+          "chest": 110.0,
+          "waist": 106.0,
+          "hem": 110.0,
+          "shoulder": 46.0,
+          "length": 76.0,
+          "sleeve": 64.0,
+          "upperArm": 38.0,
+          "cuff": 23.0,
+          "neck": 40.0
+        }
+      },
+      {
+        "label": "L",
+        "garment": {
+          "chest": 116.0,
+          "waist": 112.0,
+          "hem": 116.0,
+          "shoulder": 47.5,
+          "length": 77.5,
+          "sleeve": 65.0,
+          "upperArm": 40.0,
+          "cuff": 23.5,
+          "neck": 41.5
+        }
+      },
+      {
+        "label": "XL",
+        "garment": {
+          "chest": 122.0,
+          "waist": 118.0,
+          "hem": 122.0,
+          "shoulder": 49.0,
+          "length": 79.0,
+          "sleeve": 66.0,
+          "upperArm": 42.0,
+          "cuff": 24.0,
+          "neck": 43.0
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "sizeChart",
+      "reason": "Example garment for trying out the site, all numbers are invented"
+    }
+  ],
+  "pattern": {
+    "kind": "vertical-stripes",
+    "scaleCm": 1.2
+  },
+  "details": {
+    "pockets": "chest"
+  }
+}
