@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --color-backdrop: #dfe4e6;
+  --color-chalk: #f8faf9;
+  --color-ink: #14213d;
+  --color-thread: #5b677d;
+  --color-tape: #ffd23f;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-backdrop); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; font-stretch: 100%; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-tape); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink); }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  /* The width axis is the brand: type gets let out like a garment. */
+  .display { font-weight: 640; font-stretch: 125%; line-height: 0.98; letter-spacing: -0.035em; }
+  .figure { font-variant-numeric: tabular-nums; }
+  /* A tape measure edge: 5 mm ticks, longer every fifth. */
+  .tape {
+    height: 14px;
+    background-color: var(--color-tape);
+    background-image:
+      repeating-linear-gradient(90deg, var(--color-ink) 0 1.5px, transparent 1.5px 50px),
+      repeating-linear-gradient(90deg, var(--color-ink) 0 1px, transparent 1px 10px);
+    background-size: 100% 100%, 100% 45%;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
+.DS_Store
+# real measurements can live here without being published
+data/profile.local.json
+# rebuilt by `npm run build:3d`
+public/generated/
+# local renders
+screenshots/

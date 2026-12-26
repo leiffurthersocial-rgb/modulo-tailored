@@ -1,0 +1,26 @@
+{
+  "isExample": true,
+  "updated": "2026-12-26",
+  "baseShape": "neutral",
+  "measurements": {
+    "height": 176,
+    "weight": 70,
+    "neck": 36,
+    "shoulderWidth": 40,
+    "chest": 94,
+    "waist": 78,
+    "hips": 97,
+    "armLength": 59,
+    "inseam": 80,
+    "thigh": 55.5,
+    "calf": 36.5,
+    "shoeSizeEU": 42
+  },
+  "fitPreference": {
+    "tops": "regular",
+    "outerwear": "regular",
+    "trousers": "regular",
+    "dresses": "regular"
+  },
+  "history": []
+}
