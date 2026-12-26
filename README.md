@@ -40,6 +40,8 @@ Fill in [`data/profile.json`](data/profile.json). It ships with example values a
 2. Keep it public and put the measurements into Vercel: Project, Settings, Environment Variables, name `PROFILE_JSON`, value = the whole content of your profile file. On your own computer use `data/profile.local.json`, which git ignores.
 3. Accept that they are public.
 
+After changing measurements, run `npm run shots -- --thumbs` so the closet pictures show the new body (or ask Claude Code to).
+
 With option 2, the thumbnails in `public/items/*/render.webp` and the generated 3D body still show your shape, without numbers. The thumbnails are committed; the body is only on the website.
 
 ## Deploying to Vercel

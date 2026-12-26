@@ -1,9 +1,19 @@
+import { z } from "zod";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { itemSchema, profileSchema, type Item, type Profile } from "./schema";
 
 const ROOT = process.cwd();
 const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+
+/** Says which field is wrong in plain lines instead of a JSON dump. */
+function readProfile(raw: () => unknown, source: string): { profile: Profile; source: string } {
+  let data: unknown;
+  try { data = raw(); } catch (e) { throw new Error(`${source} is not valid JSON: ${(e as Error).message}`); }
+  const r = profileSchema.safeParse(data);
+  if (!r.success) throw new Error(`${source}\n${z.prettifyError(r.error)}`);
+  return { profile: r.data, source };
+}
 
 /**
  * Where the measurements come from, first match wins:
@@ -13,9 +23,9 @@ const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
  */
 export function loadProfile(): { profile: Profile; source: string } {
   const local = join(ROOT, "data/profile.local.json");
-  if (process.env.PROFILE_JSON?.trim()) return { profile: profileSchema.parse(JSON.parse(process.env.PROFILE_JSON)), source: "PROFILE_JSON" };
-  if (existsSync(local)) return { profile: profileSchema.parse(json(local)), source: "data/profile.local.json" };
-  return { profile: profileSchema.parse(json(join(ROOT, "data/profile.json"))), source: "data/profile.json" };
+  if (process.env.PROFILE_JSON?.trim()) return readProfile(() => JSON.parse(process.env.PROFILE_JSON!), "PROFILE_JSON");
+  if (existsSync(local)) return readProfile(() => json(local), "data/profile.local.json");
+  return readProfile(() => json(join(ROOT, "data/profile.json")), "data/profile.json");
 }
 
 export function loadItems(): Item[] {
