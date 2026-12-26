@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
-    "build:3d": "tsx scripts/build-3d.ts"
+    "build:3d": "tsx scripts/build-3d.ts",
+    "shots": "tsx scripts/shots.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",
