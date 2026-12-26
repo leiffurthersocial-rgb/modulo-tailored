@@ -29,7 +29,14 @@ export default async function ItemPage({ params }: Props) {
       {item.url && <a href={item.url} rel="noreferrer noopener" target="_blank" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-lg font-semibold text-chalk">Open at {new URL(item.url).hostname.replace(/^www2?\./, "")}</a>}
 
       <dl className="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-        <dt className="text-thread">Colour</dt><dd className="flex items-center gap-2"><span className="size-4 rounded-full ring-1 ring-ink/30" style={{ background: item.color.hex }} />{item.color.name}{item.otherColors.length > 0 && <span className="text-thread">also {item.otherColors.map((c) => c.name).join(", ")}</span>}</dd>
+        <dt className="text-thread">Colour</dt><dd>
+          <span className="flex items-center gap-2"><span className="size-4 shrink-0 rounded-full ring-1 ring-ink/30" style={{ background: item.color.hex }} />{item.color.name}</span>
+          {item.otherColors.length > 0 && (
+            <ul aria-label="Also available in" className="mt-1.5 flex flex-wrap gap-1.5">
+              {item.otherColors.map((c) => <li key={c.name} title={c.name} className="size-4 rounded-full ring-1 ring-ink/30" style={{ background: c.hex }}><span className="sr-only">{c.name}</span></li>)}
+            </ul>
+          )}
+        </dd>
         <dt className="text-thread">Fabric</dt><dd>{item.fabric.composition}{item.fabric.stretchPct > 0 ? `, stretches about ${item.fabric.stretchPct}%` : ", no stretch"}</dd>
         <dt className="text-thread">Cut</dt><dd><span className="capitalize">{item.fit.intended}</span>{item.fit.description && `. ${item.fit.description}`}</dd>
         {item.model && <><dt className="text-thread">Model</dt><dd>{item.model.heightCm} cm tall, wears {item.model.sizeWorn}</dd></>}

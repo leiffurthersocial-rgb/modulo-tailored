@@ -74,7 +74,7 @@ export function CompareViewer({ items }: { items: CompareItem[] }) {
           const n = i as 0 | 1;
           const fit = item.report.sizes[size];
           return (
-            <section key={i} aria-label={n === 0 ? "Left" : "Right"}>
+            <section key={i} className="min-w-0" aria-label={n === 0 ? "Left" : "Right"}>
               <label className="mb-3 block">
                 <span className="mb-1 block text-sm text-thread">{n === 0 ? "Left" : "Right"}</span>
                 <select value={item.slug} onChange={(e) => change(n, { slug: e.target.value, size: bestOf(get(e.target.value)) })} className="min-h-12 w-full border-b-2 border-ink bg-transparent text-xl font-semibold">

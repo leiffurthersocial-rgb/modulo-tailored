@@ -28,7 +28,7 @@ const shade = (hex: string, k: number) => {
 const luminance = (hex: string) => { const c = new THREE.Color(hex); return 0.3 * c.r + 0.59 * c.g + 0.11 * c.b; };
 
 /** Draws colour, print, seams, stitching and pockets onto the flat pattern pieces. */
-export function drawGarment(meta: GarmentMeta, uvd: ArrayLike<number>, g: GarmentLook, size = 2048): HTMLCanvasElement {
+export function drawGarment(meta: GarmentMeta, uvd: ArrayLike<number>, g: GarmentLook, swatch: HTMLImageElement | null = null, size = 2048): HTMLCanvasElement {
   const { w: W, h: H } = meta.atlas;
   const s = Math.min(size / W, size / H);
   const cv = document.createElement("canvas");
@@ -56,7 +56,22 @@ export function drawGarment(meta: GarmentMeta, uvd: ArrayLike<number>, g: Garmen
 
   const second = g.secondary ?? shade(g.hex, luminance(g.hex) > 0.35 ? -0.25 : 0.25);
   const step = g.pattern.scaleCm;
-  if (g.pattern.kind !== "solid") {
+  if (swatch) {
+    // mirrored tiles hide the edges of a swatch that was not made to repeat
+    const n = Math.max(8, Math.round(step * s));
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = n * 2;
+    const t = tile.getContext("2d")!;
+    for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+      t.setTransform(i ? -1 : 1, 0, 0, j ? -1 : 1, i ? n * 2 : 0, j ? n * 2 : 0);
+      t.drawImage(swatch, 0, 0, n, n);
+    }
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = c.createPattern(tile, "repeat")!;
+    c.fillRect(0, 0, cv.width, cv.height);
+    c.restore();
+  } else if (g.pattern.kind !== "solid" && g.pattern.kind !== "image") {
     c.fillStyle = second;
     // centre the print on each piece so stripes and checks run straight and mirror at the seams
     const areas = [...meta.panels.map((p) => ({ x: p.ox, y: p.oy - 200, w: 0, p })), null];

@@ -14,7 +14,9 @@
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
     "build:3d": "tsx scripts/build-3d.ts",
-    "shots": "tsx scripts/shots.ts"
+    "shots": "tsx scripts/shots.ts",
+    "image": "tsx scripts/image.ts",
+    "fit": "tsx scripts/fit.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",
@@ -34,6 +36,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",

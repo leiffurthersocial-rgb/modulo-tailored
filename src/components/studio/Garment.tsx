@@ -77,17 +77,29 @@ export function Garment({ slug, size, look, heat }: { slug: string; size: number
   useEffect(() => {
     if (!data) return;
     const { meta, arrays } = data;
-    const map = new THREE.CanvasTexture(drawGarment(meta, arrays.uvd, look));
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = 8;
+    let map: THREE.CanvasTexture | null = null;
+    let gone = false;
+    const paint = (swatch: HTMLImageElement | null) => {
+      if (gone) return;
+      map?.dispose();
+      map = new THREE.CanvasTexture(drawGarment(meta, arrays.uvd, look, swatch));
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = 8;
+      material.map = map;
+      material.needsUpdate = true;
+      invalidate();
+    };
+    paint(null);
+    if (look.pattern.src) {
+      const img = new Image();
+      img.onload = () => paint(img);
+      img.src = look.pattern.src;
+    }
     const normal = weaveNormal(look.look.weave);
     normal.repeat.set(meta.atlas.w / look.look.repeat, meta.atlas.h / look.look.repeat);
-    material.map = map;
     material.normalMap = normal;
     material.normalScale.setScalar(look.look.relief);
-    material.needsUpdate = true;
-    invalidate();
-    return () => { map.dispose(); normal.dispose(); };
+    return () => { gone = true; map?.dispose(); normal.dispose(); };
   }, [data, look, material, invalidate]);
   useEffect(() => () => { geometry?.dispose(); }, [geometry]);
   useEffect(() => () => { material.dispose(); }, [material]);

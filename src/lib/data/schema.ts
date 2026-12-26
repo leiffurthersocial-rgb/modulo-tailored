@@ -98,7 +98,14 @@ export const itemSchema = z
     color: z.strictObject({ name: z.string(), hex, secondary: hex.optional() }),
     otherColors: z.array(z.strictObject({ name: z.string(), hex })).default([]),
     pattern: z
-      .strictObject({ kind: z.enum(["solid", "stripes", "vertical-stripes", "check"]), scaleCm: z.number().positive().default(2) })
+      .strictObject({
+        kind: z.enum(["solid", "stripes", "vertical-stripes", "check", "image"]),
+        /** one repeat of the stripe, check or image, in cm on the real garment */
+        scaleCm: z.number().positive().default(2),
+        /** only for kind "image": a square swatch cut from a product photo, /items/<slug>/swatch.webp */
+        src: z.string().startsWith("/items/").optional(),
+      })
+      .refine((p) => (p.kind === "image") === !!p.src, 'pattern "image" needs src, the others must not have one')
       .default({ kind: "solid", scaleCm: 2 }),
     /** paths under /items/<slug>/ or full https URLs */
     images: z.array(z.strictObject({ src: z.string(), alt: z.string() })).default([]),
@@ -121,7 +128,7 @@ export const itemSchema = z
         sleeves: z.enum(["none", "short", "long"]).optional(),
         closure: z.enum(["none", "buttons", "zip"]).optional(),
         ribbedHem: z.boolean().optional(),
-        pockets: z.enum(["none", "chest", "patch", "jeans", "kangaroo"]).optional(),
+        pockets: z.enum(["none", "chest", "patch", "jeans", "kangaroo", "slant"]).optional(),
       })
       .default({}),
     model: z.strictObject({ heightCm: cm, sizeWorn: z.string() }).nullable().default(null),

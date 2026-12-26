@@ -1,0 +1,186 @@
+{
+  "slug": "uniqlo-supima-cotton-t-shirt",
+  "name": "SUPIMA Cotton T-Shirt",
+  "brand": "Uniqlo",
+  "category": "tshirt",
+  "url": "https://www.uniqlo.com/us/en/products/E455365-000/00",
+  "price": {
+    "amount": 24.9,
+    "currency": "USD"
+  },
+  "added": "2026-12-26",
+  "color": {
+    "name": "Black",
+    "hex": "#272729"
+  },
+  "fabric": {
+    "kind": "jersey",
+    "composition": "100% Supima cotton",
+    "stretchPct": 15
+  },
+  "fit": {
+    "intended": "regular",
+    "description": "Versatile regular fit, follows men's sizing. Reviewers rate it true to size (3.0 on a scale from 1, tight, to 5, loose; 1407 reviews).",
+    "runs": 0
+  },
+  "details": {
+    "neckline": "crew",
+    "sleeves": "short"
+  },
+  "model": {
+    "heightCm": 186,
+    "sizeWorn": "M"
+  },
+  "sizeChart": {
+    "source": "Uniqlo product measurements for item 455365, Australian site (the US chart link does not open; same size range XXS to 3XL)",
+    "sourceUrl": "https://www.uniqlo.com/au/en/size/455365_size.html",
+    "sizes": [
+      {
+        "label": "XXS",
+        "garment": {
+          "chest": 91.0,
+          "shoulder": 40,
+          "length": 63,
+          "sleeve": 19.0
+        }
+      },
+      {
+        "label": "XS",
+        "garment": {
+          "chest": 97.0,
+          "shoulder": 41.5,
+          "length": 65,
+          "sleeve": 19.25
+        }
+      },
+      {
+        "label": "S",
+        "garment": {
+          "chest": 103.0,
+          "shoulder": 43,
+          "length": 68,
+          "sleeve": 20.5
+        }
+      },
+      {
+        "label": "M",
+        "garment": {
+          "chest": 109.0,
+          "shoulder": 44.5,
+          "length": 71,
+          "sleeve": 21.75
+        }
+      },
+      {
+        "label": "L",
+        "garment": {
+          "chest": 117.0,
+          "shoulder": 46.5,
+          "length": 74,
+          "sleeve": 22.75
+        }
+      },
+      {
+        "label": "XL",
+        "garment": {
+          "chest": 125.0,
+          "shoulder": 48.5,
+          "length": 76,
+          "sleeve": 22.75
+        }
+      },
+      {
+        "label": "XXL",
+        "garment": {
+          "chest": 131.0,
+          "shoulder": 50.5,
+          "length": 76.5,
+          "sleeve": 22.75
+        }
+      },
+      {
+        "label": "3XL",
+        "garment": {
+          "chest": 139.0,
+          "shoulder": 52.5,
+          "length": 78.5,
+          "sleeve": 23.25
+        }
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "field": "fabric.stretchPct",
+      "reason": "Not published. 15% is typical for a plain cotton jersey without elastane."
+    },
+    {
+      "field": "waist, hem, upperArm",
+      "reason": "Not in the size chart, derived from the chest width of a regular T-shirt."
+    }
+  ],
+  "images": [
+    {
+      "src": "/items/uniqlo-supima-cotton-t-shirt/front.webp",
+      "alt": "Model wearing the black T-shirt in M"
+    },
+    {
+      "src": "/items/uniqlo-supima-cotton-t-shirt/detail.webp",
+      "alt": "The T-shirt folded in eight colours"
+    }
+  ],
+  "otherColors": [
+    {
+      "name": "White",
+      "hex": "#f1f1f1"
+    },
+    {
+      "name": "Light gray",
+      "hex": "#b5babb"
+    },
+    {
+      "name": "Dark gray",
+      "hex": "#636864"
+    },
+    {
+      "name": "Pale pink",
+      "hex": "#faedec"
+    },
+    {
+      "name": "Pink",
+      "hex": "#feb7b8"
+    },
+    {
+      "name": "Red",
+      "hex": "#863848"
+    },
+    {
+      "name": "Beige",
+      "hex": "#ddd6c6"
+    },
+    {
+      "name": "Light green",
+      "hex": "#e6f4da"
+    },
+    {
+      "name": "Green",
+      "hex": "#4a7a69"
+    },
+    {
+      "name": "Dark green",
+      "hex": "#49625e"
+    },
+    {
+      "name": "Light blue",
+      "hex": "#8bbec9"
+    },
+    {
+      "name": "Blue",
+      "hex": "#456785"
+    },
+    {
+      "name": "Dark blue",
+      "hex": "#2c3c4c"
+    }
+  ]
+}

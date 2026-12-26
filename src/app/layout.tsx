@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-tape focus:p-3">Skip to content</a>
-        <header className="flex items-baseline justify-between gap-4 px-4 py-4 sm:px-8">
+        <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-4 sm:px-8">
           <Link href="/" className="whitespace-nowrap text-[1.05rem] font-semibold tracking-tight [font-stretch:115%] sm:text-lg sm:[font-stretch:125%]">modulo: tailored</Link>
           <nav className="flex gap-3.5 text-[0.95rem] sm:gap-5">
             <Link href="/" className="underline-offset-4 hover:underline">Closet</Link>

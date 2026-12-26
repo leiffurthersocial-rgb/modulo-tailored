@@ -21,7 +21,7 @@ function Sketch({ item }: { item: Item }) {
   );
 }
 
-function Tile({ item, eager }: { item: Item; eager: boolean }) {
+function Tile({ item }: { item: Item }) {
   const report = getReport(item);
   const thumb = getThumb(item.slug);
   const price = formatPrice(item.price);
@@ -30,7 +30,7 @@ function Tile({ item, eager }: { item: Item; eager: boolean }) {
       <Link href={`/item/${item.slug}`} className="group block">
         <div className="aspect-[3/4] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {thumb ? <img src={thumb} alt={`${item.name} on your body in size ${report.recommended}`} loading={eager ? "eager" : "lazy"} className="size-full object-cover" /> : <Sketch item={item} />}
+          {thumb ? <img src={thumb} alt={`${item.name} on your body in size ${report.recommended}`} loading="lazy" className="size-full object-cover" /> : <Sketch item={item} />}
         </div>
         <div className="flex items-start justify-between gap-3 pt-3">
           <div className="min-w-0">
@@ -53,14 +53,14 @@ export default function Closet() {
   return (
     <div className="px-4 pb-20 sm:px-8">
       <h1 className="display max-w-5xl pb-8 pt-8 text-[clamp(2.5rem,9.5vw,7rem)] sm:pt-12">Tried on before it ships</h1>
-      {real.length > 0 && <ul className={grid}>{real.map((i, n) => <Tile key={i.slug} item={i} eager={n < 4} />)}</ul>}
+      {real.length > 0 && <ul className={grid}>{real.map((i) => <Tile key={i.slug} item={i} />)}</ul>}
       {demo.length > 0 && (
         <section className={real.length ? "mt-20" : ""}>
           <div className="mb-6 max-w-prose">
             <h2 className="text-2xl font-semibold tracking-tight">Example garments</h2>
             <p>{real.length ? "Invented pieces, one per garment type." : "Nothing here is a real product yet. Paste a product link into Claude Code to add the first one."}</p>
           </div>
-          <ul className={grid}>{demo.map((i, n) => <Tile key={i.slug} item={i} eager={!real.length && n < 4} />)}</ul>
+          <ul className={grid}>{demo.map((i) => <Tile key={i.slug} item={i} />)}</ul>
         </section>
       )}
       <p className="mt-16 text-sm text-thread">Approximation – real fit depends on cut, fabric and posture.</p>
