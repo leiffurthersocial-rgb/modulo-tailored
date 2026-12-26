@@ -7,7 +7,7 @@ export function BodyViewer({ height, className }: { height: number; className?: 
   const { data, failed } = usePack("/generated/body.bin");
   return (
     <figure>
-      <Studio label="3D mannequin built from the profile measurements" framing={{ bottom: -4, top: height + 4 }} ready={!!data} className={className}>
+      <Studio label="3D mannequin built from the profile measurements" framing={{ bottom: -4, top: height + 4, headTop: height }} ready={!!data} className={className}>
         <Body />
       </Studio>
       {failed && <p className="p-4">The body model did not load. Reload the page to try again.</p>}

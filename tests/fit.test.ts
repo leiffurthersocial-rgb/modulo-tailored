@@ -51,6 +51,8 @@ describe("recommendation", () => {
   });
   test("says so when nothing fits", () => {
     const r = fitItem(make({ sizes: [tee("XXS", 80), tee("XS", 84)] }), body, "regular");
+    expect(r.recommended).toBe("XS"); // the least bad one, even when all are far too small
+    expect(fitItem(make({ sizes: [tee("XXS", 50), tee("XS", 60)] }), body, "regular").recommended).toBe("XS");
     expect(r.confidence).toBe("low");
     expect(r.confidenceReasons.join(" ")).toContain("No size in the chart really fits");
   });

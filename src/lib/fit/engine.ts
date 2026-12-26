@@ -1,5 +1,5 @@
 import type { Fit, GarmentKey, Item, Measurements } from "../data/schema";
-import { ARM_EASE, EASE, HIP_EASE, SHOULDER_EASE, THIGH_EASE, easeGroup, kindOf, resolveSize, sleevesOf, type ResolvedSize } from "./garment";
+import { ARM_EASE, EASE, HIP_EASE, SHOULDER_EASE, THIGH_EASE, easeGroup, isRibbed, kindOf, resolveSize, sleevesOf, type ResolvedSize } from "./garment";
 
 /** The body as the fit engine sees it, in cm. */
 export interface FitBody {
@@ -88,7 +88,7 @@ interface Scale {
   floor?: number;
 }
 
-function grade(diff: number, s: Scale): { level: number; verdict: Verdict } {
+function grade(diff: number, s: Scale): { level: number; raw: number; verdict: Verdict } {
   const d = diff - s.ideal;
   const a = Math.abs(d);
   // level 0…0.5 good, 0.5…1.5 snug/relaxed, beyond that too tight/loose
@@ -97,9 +97,10 @@ function grade(diff: number, s: Scale): { level: number; verdict: Verdict } {
     if (diff < s.floor) level = Math.min(level, -1.5 - (s.floor - diff) / 4);
     else if (level < -1.5) level = -1.49; // tighter than the style intends, but still wearable
   }
+  const raw = level;
   level = Math.max(-2.5, Math.min(2.5, level));
   const verdict: Verdict = level < -1.5 ? "too-tight" : level < -0.5 ? "snug" : level <= 0.5 ? "good" : level <= 1.5 ? "relaxed" : "too-loose";
-  return { level, verdict };
+  return { level, raw, verdict };
 }
 
 function fitSize(item: Item, size: ResolvedSize, body: FitBody, pref: Fit): SizeFit {
@@ -110,10 +111,13 @@ function fitSize(item: Item, size: ResolvedSize, body: FitBody, pref: Fit): Size
   // About a third of the lab stretch is comfortable to wear stretched all day.
   const give = (item.fabric.stretchPct / 100) * 0.35;
   const zones: Zone[] = [];
+  /** uncapped levels, so that far too small still ranks below a bit too small */
+  const raws: number[] = [];
   const add = (id: ZoneId, name: string, zk: Zone["kind"], bodyCm: number | undefined, garmentCm: number | undefined, scale: Scale, weight: number, from: GarmentKey[]) => {
     if (bodyCm === undefined || garmentCm === undefined) return;
     const diff = garmentCm - bodyCm;
-    const { level, verdict } = grade(diff, scale);
+    const { level, raw, verdict } = grade(diff, scale);
+    raws.push(raw);
     zones.push({
       id, name, kind: zk, body: r1(bodyCm), garment: r1(garmentCm), diff: r1(diff), ideal: r1(scale.ideal), level, verdict,
       label: (zk === "girth" ? GIRTH_WORDS : LENGTH_WORDS)[verdict],
@@ -131,7 +135,7 @@ function fitSize(item: Item, size: ResolvedSize, body: FitBody, pref: Fit): Size
     const armhole = mixFit(ARM_EASE, intended, pref) + (outer ? 4 : 0);
     if (item.details.neckline === "collar" || item.category === "shirt")
       add("neck", "Collar", "girth", b.neck, g.neck, { ideal: 2, good: 1, next: 1.5, floor: 0.3 }, 0.8, ["neck"]);
-    add("shoulder", "Shoulders", "girth", b.shoulderWidth, g.shoulder, { ideal: mixFit(SHOULDER_EASE, intended, pref) + (outer ? 1 : 0), good: 1.8, next: 2.8, floor: knit ? -4 : -2 }, 1.1, ["shoulder"]);
+    add("shoulder", "Shoulders", "girth", b.shoulderWidth, g.shoulder, { ideal: mixFit(SHOULDER_EASE, intended, pref) + (outer ? 1 : easeGroup(item.category) === "knit" ? 2.5 : 0), good: 2.3, next: 3.2, floor: knit ? -4 : -2 }, 1.1, ["shoulder"]);
     add("chest", "Chest", "girth", b.chest, g.chest, { ideal: ease, good: 3.5, next: 6, floor: floor(minChest, b.chest) }, 2, ["chest"]);
     if (kind === "dress") {
       add("waist", "Waist", "girth", b.waist, g.waist, { ideal: ease + 2, good: 4, next: 7, floor: floor(knit ? 0 : 2, b.waist) }, 1.4, ["waist"]);
@@ -139,7 +143,7 @@ function fitSize(item: Item, size: ResolvedSize, body: FitBody, pref: Fit): Size
     } else {
       add("waist", "Waist", "girth", b.waist, g.waist, { ideal: ease + Math.max(4, (b.chest - b.waist) * 0.75), good: 6, next: 9, floor: floor(minChest, b.waist) }, 0.6, ["waist"]);
       // Only counts when the hem actually reaches the hips.
-      if (g.length! > body.torso - 8 && !item.details.ribbedHem) add("hips", "Hips", "girth", b.hips, g.hem, { ideal: Math.max(3, ease - 3), good: 4.5, next: 8, floor: floor(knit ? 0 : 2, b.hips) }, 0.9, ["hem"]);
+      if (g.length! > body.torso - 8 && !isRibbed(item)) add("hips", "Hips", "girth", b.hips, g.hem, { ideal: Math.max(3, ease - 3), good: 4.5, next: 8, floor: floor(knit ? 0 : 2, b.hips) }, 0.9, ["hem"]);
     }
     const sleeves = sleevesOf(item);
     if (sleeves !== "none") add("upperArm", "Upper arm", "girth", body.upperArm, g.upperArm, { ideal: armhole, good: 3, next: 5, floor: floor(outer ? 4 : 2, body.upperArm) }, 0.6, ["upperArm"]);
@@ -166,9 +170,9 @@ function fitSize(item: Item, size: ResolvedSize, body: FitBody, pref: Fit): Size
 
   let total = 0;
   let w = 0;
-  for (const z of zones) {
+  for (const [i, z] of zones.entries()) {
     const k = z.weight * (z.estimated ? 0.6 : 1);
-    const l = Math.abs(z.level);
+    const l = Math.abs(raws[i]);
     // Too tight is worse than too loose: it cannot be worn.
     total += k * l * l * (z.level < -1.5 && z.kind === "girth" ? 2.2 : z.level < 0 ? 1.15 : 1);
     w += k;

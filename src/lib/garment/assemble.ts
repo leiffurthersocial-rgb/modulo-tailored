@@ -1,6 +1,7 @@
 import type { Item } from "../data/schema";
 import type { ZoneId } from "../fit/engine";
-import { kindOf, resolveSize, sleevesOf, type ResolvedSize } from "../fit/garment";
+import { ZONES } from "../fit/zones";
+import { isRibbed, kindOf, resolveSize, sleevesOf, type ResolvedSize } from "../fit/garment";
 import { quantize, type PackArray } from "../pack";
 import type { BodyShape } from "./bodyshape";
 import { drapeFor } from "./fabrics";
@@ -8,7 +9,6 @@ import { sampleSdf } from "./sdf";
 import { drapeCloth } from "./sim";
 import { draftSkirt, draftTop, draftTrousers, type Draft, type SkirtSpec, type TopSpec, type TrouserSpec } from "./templates";
 
-export const ZONES: ZoneId[] = ["neck", "shoulder", "chest", "waist", "hips", "upperArm", "sleeve", "length", "thigh", "inseam"];
 
 export interface PanelMeta {
   name: string;
@@ -23,6 +23,8 @@ export interface GarmentMeta {
   sizes: string[];
   panels: PanelMeta[];
   atlas: { w: number; h: number };
+  /** height in the atlas where the collar or hood strip starts */
+  trimY: number;
   marks: Record<string, number>;
   bounds: { bottom: number; top: number };
   /** panel outlines per size, cm; drawn as a graded pattern nest */
@@ -43,6 +45,14 @@ export const necklineOf = (item: Item): Neckline => item.details.neckline ?? DEF
 export const closureOf = (item: Item) =>
   item.details.closure ?? (item.category === "shirt" || item.category === "coat" ? "buttons" : item.category === "jacket" ? "zip" : "none");
 
+/** Width where the neck turns into the shoulders. A collar seam narrower than this would climb the neck. */
+function neckBaseWidth(B: BodyShape): number {
+  const z = B.L.shoulder[2] * 0.6 + B.L.neckBase[2] * 0.4;
+  let x = B.L.acromion[0] * 0.75;
+  while (x > 4 && B.topAt(x - 0.5, z) - B.topAt(x, z) < 0.55) x -= 0.5;
+  return 2 * x;
+}
+
 function draft(item: Item, r: ResolvedSize, B: BodyShape, ref: ResolvedSize): Draft {
   const spec = (z: ResolvedSize) => {
     const g = z.measures;
@@ -51,11 +61,11 @@ function draft(item: Item, r: ResolvedSize, B: BodyShape, ref: ResolvedSize): Dr
     if (kind === "skirt") return { waist: g.waist!, hips: g.hips!, hem: g.hem!, length: g.length! } satisfies SkirtSpec;
     const n = necklineOf(item);
     const wide = (g.shoulder! - 44) * 0.08;
-    const [nw, nd] = n === "scoop" ? [22, 13] : n === "v" ? [17, 17] : n === "crew" ? [16.5 + wide, 8] : [Math.max(14.5, (g.neck ?? 40) * 0.385), 7.5];
+    const [nw, nd] = n === "scoop" ? [22, 13] : n === "v" ? [17, 17] : n === "crew" ? [16.5 + wide, 8] : [Math.max(neckBaseWidth(B), (g.neck ?? 40) * 0.415), 7.5];
     return {
       chest: g.chest!, waist: g.waist!, hem: g.hem!, hips: g.hips, shoulder: g.shoulder!, length: g.length!, sleeve: sleevesOf(item) === "none" ? 0 : g.sleeve!,
       upperArm: g.upperArm!, cuff: g.cuff!, neckWidth: nw, neckDrop: nd, vNeck: n === "v",
-      ribbed: item.details.ribbedHem ?? (item.category === "hoodie" || item.category === "sweater"),
+      ribbed: isRibbed(item),
     } satisfies TopSpec;
   };
   const kind = kindOf(item.category);
@@ -143,6 +153,7 @@ export function assembleGarment(item: Item, B: BodyShape): { arrays: Record<stri
 
   const arrays: Record<string, PackArray> = {};
   const shared: { topo?: Topology } = {};
+  let cmRef: number[] = [];
   const bounds = { bottom: Infinity, top: -Infinity };
   const drafts = sizes.map((s) => draft(item, s, B, ref));
   const refDraft = drafts[sizes.indexOf(ref)];
@@ -230,13 +241,13 @@ export function assembleGarment(item: Item, B: BodyShape): { arrays: Record<stri
       const m = Math.hypot(...dir) || 1;
       const thick = Math.min(0.32, drape.thickness * 0.5);
       const a = [0, 1, 2].map((k) => pos[p + k] - nor[p + k] * thick);
-      pos.push(...a, ...a.map((v, k) => v + (dir[k] / m) * 1.4));
+      pos.push(...a, ...a.map((v, k) => v + (dir[k] / m) * 0.7 - nor[p + k] * 0.3));
     }
     for (const v of T.uvSrc) uvCm.push(uvCm[v * 2], uvCm[v * 2 + 1]);
 
     for (let i = 1; i < pos.length; i += 3) { bounds.bottom = Math.min(bounds.bottom, pos[i]); bounds.top = Math.max(bounds.top, pos[i]); }
     arrays[`p${si}`] = quantize(pos);
-    arrays[`c${si}`] = quantize(uvCm);
+    if (d === refDraft) cmRef = uvCm;
 
     if (closureOf(item) === "buttons" && isTop) {
       const f = c.panels[0];
@@ -280,17 +291,24 @@ export function assembleGarment(item: Item, B: BodyShape): { arrays: Record<stri
     shelf = Math.max(shelf, b.h);
     return m;
   });
-  // a small blank patch for collar and hood
-  const patchY = y + shelf + pad;
-  const H = patchY + 4;
   const uvd = new Uint16Array(nRender * 2);
   const nPanel = c.uv.length / 2;
   const nTrim = nRender - nPanel - T.uvSrc.length;
+  // collar, stand or hood get a strip of their own along the bottom
+  const patchY = y + shelf + pad;
+  let trimW = 0;
+  let trimH = 0;
+  for (let v = nPanel; v < nPanel + nTrim; v++) { trimW = Math.max(trimW, cmRef[v * 2]); trimH = Math.max(trimH, cmRef[v * 2 + 1]); }
+  const H = patchY + trimH + pad;
+  const trimScale = trimW > W - 2 * pad ? (W - 2 * pad) / trimW : 1;
   for (const m of panels) for (let v = m.start; v < m.start + (m.cols + 1) * (m.rows + 1); v++) {
     uvd[v * 2] = ((c.uv[v * 2] + m.ox) / W) * 65535;
     uvd[v * 2 + 1] = ((c.uv[v * 2 + 1] + m.oy) / H) * 65535;
   }
-  for (let v = nPanel; v < nPanel + nTrim; v++) { uvd[v * 2] = (2 / W) * 65535; uvd[v * 2 + 1] = ((patchY + 1.5) / H) * 65535; }
+  for (let v = nPanel; v < nPanel + nTrim; v++) {
+    uvd[v * 2] = ((pad + cmRef[v * 2] * trimScale) / W) * 65535;
+    uvd[v * 2 + 1] = ((patchY + cmRef[v * 2 + 1]) / H) * 65535;
+  }
 
   const za = new Uint8Array(nRender);
   const zb = new Uint8Array(nRender);
@@ -340,6 +358,6 @@ export function assembleGarment(item: Item, B: BodyShape): { arrays: Record<stri
       ];
     }),
   }));
-  const meta: GarmentMeta = { sizes: sizes.map((s) => s.label), panels, atlas: { w: W, h: H }, marks: M, bounds, nest };
+  const meta: GarmentMeta = { sizes: sizes.map((s) => s.label), panels, atlas: { w: W, h: H }, trimY: patchY, marks: M, bounds, nest };
   return { arrays, meta };
 }

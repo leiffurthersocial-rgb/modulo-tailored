@@ -22,7 +22,7 @@ export const EASE: Record<"tee" | "shirt" | "knit" | "jacket" | "coat" | "dress"
 };
 export const HIP_EASE: Record<Fit, number> = { slim: 2, regular: 6, relaxed: 12, oversized: 19 };
 export const THIGH_EASE: Record<Fit, number> = { slim: 3, regular: 7, relaxed: 12, oversized: 18 };
-export const SHOULDER_EASE: Record<Fit, number> = { slim: 0, regular: 1.5, relaxed: 5, oversized: 10 };
+export const SHOULDER_EASE: Record<Fit, number> = { slim: 0.5, regular: 3, relaxed: 7, oversized: 12 };
 export const ARM_EASE: Record<Fit, number> = { slim: 4, regular: 8, relaxed: 12, oversized: 16 };
 
 export const easeGroup = (c: Category): keyof typeof EASE =>
@@ -67,7 +67,7 @@ export function resolveSize(item: Item, row: SizeRow): ResolvedSize {
     if (b.waist) put("waist", mid(b.waist) + ease + (long ? 4 : 8) + runs);
     put("waist", long ? c - 8 : c - (fit === "slim" ? 5 : 1));
     if (long) { if (b.hips) put("hips", mid(b.hips) + ease + runs); put("hips", c + 6); }
-    put("hem", long ? m.hips! + 24 : item.details.ribbedHem ? c * 0.86 : c);
+    put("hem", long ? m.hips! + 24 : isRibbed(item) ? c * 0.86 : c);
     put("shoulder", c * 0.34 + 10 + over * 2.5);
     const height = b.height ? mid(b.height) : 176 + (c - 104) * 0.1;
     put("length", long ? 98 : item.category === "coat" ? 100 : height * 0.4 + (c - 104) * 0.08 + over);
@@ -100,3 +100,6 @@ export function resolveSize(item: Item, row: SizeRow): ResolvedSize {
   }
   return { label: row.label, row, measures: m, estimated: new Set(KEYS[kind].filter((k) => !known.has(k))) };
 }
+
+/** Ribbed hems grip and stretch, so their flat width says little about fit. */
+export const isRibbed = (item: Item) => item.details.ribbedHem ?? (item.category === "hoodie" || item.category === "sweater");

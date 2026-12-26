@@ -1,5 +1,5 @@
 import { beforeAll, expect, test } from "vitest";
-import type { Category } from "@/lib/data/schema";
+import type { Category, Profile } from "@/lib/data/schema";
 import { buildAvatar } from "@/lib/body/avatar";
 import { loadItems } from "@/lib/data/load";
 import { assembleGarment } from "@/lib/garment/assemble";
@@ -8,10 +8,13 @@ import { sampleSdf } from "@/lib/garment/sdf";
 import { POS_SCALE } from "@/lib/pack";
 
 /** Drapes the example of each category in every size and checks it against the body. */
-export function checkGarments(categories: Category[]) {
+type Body = Pick<Profile, "baseShape" | "measurements">;
+const EXAMPLE: Body = { baseShape: "neutral", measurements: { height: 176, weight: 70, neck: 36, shoulderWidth: 40, chest: 94, waist: 78, hips: 97, armLength: 59, inseam: 80, thigh: 55.5, calf: 36.5 } };
+
+export function checkGarments(categories: Category[], who = EXAMPLE) {
   let B: BodyShape;
   beforeAll(() => {
-    B = bodyShape(buildAvatar({ baseShape: "neutral", measurements: { height: 176, weight: 70, neck: 36, shoulderWidth: 40, chest: 94, waist: 78, hips: 97, armLength: 59, inseam: 80, thigh: 55.5, calf: 36.5 } }));
+    B = bodyShape(buildAvatar(who));
   });
 
   test.each(loadItems().filter((i) => i.isDemo && categories.includes(i.category)).map((i) => [i.category, i] as const))("%s: sizes differ and nothing clips the body", (_, item) => {
